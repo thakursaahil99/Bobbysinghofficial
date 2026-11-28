@@ -132,6 +132,9 @@ export default function IfoPage() {
                         <h3 className="text-xl text-ink">{s.name}</h3>
                       </div>
                     </div>
+                    <p className="w-fit rounded-full bg-card px-3 py-1 text-xs font-semibold text-ink ring-1 ring-line">
+                      {s.format}
+                    </p>
                     <p className="text-sm leading-relaxed text-ink-2">{s.body}</p>
                     <ul className="mt-1 grid gap-2 border-t border-line pt-4 text-sm text-ink-2 sm:grid-cols-2">
                       {s.points.map((p) => (
@@ -260,9 +263,9 @@ export default function IfoPage() {
       <section className="mt-24">
         <SectionHeading
           index="04"
-          label="The Foundation curriculum"
-          title="Four months, structured."
-          intro="The IFO Foundation course, week by week — the same ground the Partner track covers in more depth."
+          label="The KAP curriculum"
+          title="Sixteen weeks, structured."
+          intro="Kitchen Auto Pilot, week by week: the core of IFO Foundation, and the ground the Partner track covers in more depth."
         />
         <Container className="mt-10">
           <div className="grid gap-4 md:grid-cols-2">
@@ -298,6 +301,89 @@ export default function IfoPage() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* outcomes + audience */}
+      <section className="mt-24">
+        <Container className="grid gap-4 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <Reveal className="card p-8 sm:p-10">
+            <p className="eyebrow flex items-center gap-3">
+              <span className="rule-red" />
+              What you will learn
+            </p>
+            <ul className="mt-6 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
+              {ifo.outcomes.map((o) => (
+                <li key={o} className="flex gap-3 text-[0.95rem] leading-snug text-ink-2">
+                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-red" />
+                  {o}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={80} className="h-full">
+            <div data-cursor-invert className="h-full rounded-[var(--radius-card)] bg-forest p-8 text-cream sm:p-10">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">
+              <span className="inline-block h-px w-7 bg-cream/60" />
+              Who it is for
+            </p>
+            <ul className="mt-6 flex flex-col gap-4">
+              {ifo.audience.map((a) => (
+                <li key={a} className="flex gap-3 border-b border-cream/15 pb-4 text-base leading-snug last:border-0 last:pb-0">
+                  <Icon name="users" className="mt-0.5 h-5 w-5 shrink-0 text-cream/80" />
+                  {a}
+                </li>
+              ))}
+            </ul>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* the app */}
+      <section className="mt-24 px-gutter">
+        <Container
+          data-cursor-invert
+          className="relative isolate overflow-hidden rounded-[28px] bg-ink px-6 py-12 text-cream sm:px-12 sm:py-16"
+        >
+          <span aria-hidden className="pointer-events-none absolute -right-20 -top-20 -z-10 h-80 w-80 rounded-full bg-red/25 blur-3xl" />
+          <div className="grid gap-10 [&>*]:min-w-0 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+            <Reveal>
+              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-red-soft">
+                <span className="rule-red" />
+                Where you learn
+              </p>
+              <h2 className="mt-5 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.02em]">
+                {ifo.app.name}
+              </h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-cream/70">{ifo.app.body}</p>
+              <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl ring-1 ring-white/10">
+                <Image
+                  src="/images/events/cmke-costing.webp"
+                  alt="Bobby Singh teaching a kitchen costing sheet"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 520px"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+            <Reveal delay={100} className="grid gap-3 sm:grid-cols-2">
+              {ifo.app.features.map((f, i) => (
+                <div key={f.title} className="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
+                  <span
+                    className={cn(
+                      "flex h-11 w-11 items-center justify-center rounded-xl",
+                      phaseTone[i % phaseTone.length],
+                    )}
+                  >
+                    <Icon name={f.icon} className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 text-lg text-white">{f.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-cream/65">{f.body}</p>
+                </div>
+              ))}
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -365,17 +451,23 @@ export default function IfoPage() {
       <section className="mt-24 px-gutter">
         <Container className="relative aspect-[16/7] w-full overflow-hidden rounded-[24px]">
           <Image
-            src="/images/cgr-bg.webp"
-            alt=""
+            src="/images/events/cmke-floor.webp"
+            alt="Bobby Singh with a room of IFO hopefuls at the Contract Mega Kitchen Event"
             fill
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-ink/55" />
-          <div className="absolute inset-0 flex items-center p-8 sm:p-14">
-            <p className="max-w-[24ch] font-display text-[clamp(1.75rem,4vw,3rem)] font-medium text-white">
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,23,32,0.85),rgba(26,23,32,0.35)_70%)]" />
+          <div className="absolute inset-0 flex flex-col items-start justify-center gap-6 p-8 sm:p-14">
+            <p className="max-w-[24ch] font-display text-[clamp(1.6rem,4vw,3rem)] font-medium text-white">
               {ifo.band}
             </p>
+            <Link href="/events-media#upcoming" data-cursor className="btn btn-accent hidden sm:inline-flex">
+              Meet Bobby at the next event
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden>
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
           </div>
         </Container>
       </section>

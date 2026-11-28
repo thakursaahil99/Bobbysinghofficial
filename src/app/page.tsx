@@ -20,7 +20,8 @@ import { ArrowLink, CtaBlock } from "@/components/primitives";
 import { cn } from "@/lib/cn";
 import { consultancies } from "@/content/consultancies";
 import { ifo } from "@/content/ifo";
-import { events } from "@/content/events";
+import { events, recap, upcoming } from "@/content/events";
+import { UpcomingEvent, eventDateParts } from "@/components/events/UpcomingEvent";
 import { home } from "@/content/home";
 
 const awardShots = [
@@ -45,7 +46,16 @@ const consultancyImages: Record<string, string> = {
   institutions: "/images/misc-1.jpg",
 };
 
+const nextEvent = upcoming[0];
+const nextEventMark = nextEvent
+  ? (() => {
+      const { day, month } = eventDateParts(nextEvent.date);
+      return `Next event · ${nextEvent.city} · ${day} ${month}`;
+    })()
+  : null;
+
 const trustMarks = [
+  ...(nextEventMark ? [nextEventMark] : []),
   "Shark Tank India",
   "20+ years in the field",
   "1,200+ kitchens & cafés",
@@ -229,6 +239,13 @@ export default function HomePage() {
           className="text-xs font-semibold uppercase tracking-[0.14em]"
         />
       </div>
+
+      {/* ---------------------------------------------------- upcoming event */}
+      {nextEvent && (
+        <section className="mt-16 px-gutter">
+          <UpcomingEvent ev={nextEvent} compact />
+        </section>
+      )}
 
       {/* ---------------------------------------------------- services */}
       <section className="mt-24">
@@ -469,6 +486,43 @@ export default function HomePage() {
           title="On stage, on air, on the record."
         />
         <Container className="mt-10">
+          <Link
+            href="/events-media"
+            data-cursor="Explore"
+            className="group mb-12 grid gap-3.5 sm:grid-cols-3 sm:grid-rows-2"
+          >
+            {[recap.photos[0], recap.photos[1], recap.photos[2]].map((p, i) => (
+              <div
+                key={p.src}
+                className={cn(
+                  "relative overflow-hidden rounded-[18px] bg-paper-2",
+                  i === 0 ? "aspect-[3/2] sm:col-span-2 sm:row-span-2 sm:aspect-auto" : "aspect-[3/2]",
+                )}
+              >
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  fill
+                  sizes={i === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, 33vw"}
+                  className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                />
+                {i === 0 && (
+                  <>
+                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red-soft">
+                        Last event · {recap.date}
+                      </p>
+                      <h3 className="mt-2 font-display text-[clamp(1.5rem,3vw,2.4rem)] font-medium leading-tight">
+                        {recap.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-white/75">{recap.theme} · See the photos &rarr;</p>
+                    </div>
+                  </>
+                )}
+              </div>
+            ))}
+          </Link>
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
             {events.featured.map((v) => (
               <Reveal key={v.title}>

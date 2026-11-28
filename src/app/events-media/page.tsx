@@ -8,12 +8,14 @@ import { ScrollText } from "@/components/fx/ScrollText";
 import { Icon } from "@/components/Icon";
 import { cn } from "@/lib/cn";
 
-import { events } from "@/content/events";
+import { events, recap, upcoming } from "@/content/events";
+import { UpcomingEvent } from "@/components/events/UpcomingEvent";
+import { EventGallery } from "@/components/events/EventGallery";
 
 export const metadata: Metadata = {
   title: "Events & Media",
   description:
-    "Workshops, keynotes, podcast appearances and media featuring Bobby Singh on hospital kitchens, café businesses and the contract-food industry.",
+    "Upcoming: Mega Contract Kitchen Event 2026, 18 December, Lemon Tree Hotel Lucknow. Workshops, keynotes, event photos and media featuring Bobby Singh on contract kitchens and the food business.",
 };
 
 const speakTone = ["text-red", "text-forest", "text-gold", "text-plum"];
@@ -23,9 +25,73 @@ export default function EventsPage() {
     <>
       <PageHero kicker={events.kicker} title={events.title} intro={events.intro} />
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            upcoming.map((ev) => ({
+              "@context": "https://schema.org",
+              "@type": "Event",
+              name: ev.title,
+              description: ev.hook,
+              startDate: ev.date,
+              eventStatus: "https://schema.org/EventScheduled",
+              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+              image: ev.posters.map((p) => `https://bobbysingh.in${p.src}`),
+              location: {
+                "@type": "Place",
+                name: `${ev.venue}, ${ev.city}`,
+                address: ev.address,
+              },
+              organizer: { "@type": "Organization", name: "Red Bean Hospitality", url: "https://www.redbeanhospitality.com" },
+              performer: { "@type": "Person", name: "Bobby Singh" },
+            })),
+          ).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      {/* upcoming */}
+      {upcoming.length > 0 && (
+        <section id="upcoming" className="mt-12 scroll-mt-28 px-gutter">
+          <div className="flex flex-col gap-6">
+            {upcoming.map((ev) => (
+              <UpcomingEvent key={ev.slug} ev={ev} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* last event recap */}
+      <section className="mt-24">
+        <SectionHeading
+          index="01"
+          label={`Last event · ${recap.date}`}
+          title={recap.title}
+          intro={recap.theme}
+        />
+        <Container className="mt-10">
+          <div className="grid gap-8 border-y border-line py-8 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+            <Reveal>
+              <p className="max-w-2xl text-lg leading-relaxed text-ink-2">{recap.body}</p>
+            </Reveal>
+            <Reveal delay={80} className="grid grid-cols-3 gap-3">
+              {recap.highlights.map((h, i) => (
+                <div key={h.label} className="rounded-2xl bg-paper-2 p-4">
+                  <p className={cn("font-display text-[clamp(1.1rem,2vw,1.6rem)] font-medium leading-tight", speakTone[i])}>
+                    {h.value}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-snug text-mute">{h.label}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+          <EventGallery photos={recap.photos} className="mt-10" />
+        </Container>
+      </section>
+
       {/* featured video */}
-      <section className="mt-12">
-        <SectionHeading index="01" label="Featured" title="Milestones and moments." />
+      <section className="mt-24">
+        <SectionHeading index="02" label="Featured" title="Milestones and moments." />
         <Container className="mt-10">
           <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
             {events.featured.map((v) => (
@@ -47,7 +113,7 @@ export default function EventsPage() {
       {/* speaking */}
       <section className="mt-24">
         <SectionHeading
-          index="02"
+          index="03"
           label="Speaking engagements"
           title="Keynotes and industry events."
         />
@@ -125,7 +191,7 @@ export default function EventsPage() {
       {/* insight videos */}
       <section className="mt-24">
         <SectionHeading
-          index="03"
+          index="04"
           label="Watch our insights"
           title="Short, practical, on the channel."
         />
@@ -146,7 +212,7 @@ export default function EventsPage() {
 
       {/* podcast */}
       <section className="mt-24">
-        <SectionHeading index="04" label="Podcast" title="On the mic." />
+        <SectionHeading index="05" label="Podcast" title="On the mic." />
         <Container className="mt-10">
           <Reveal>
             <div

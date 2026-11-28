@@ -108,7 +108,7 @@ export const home = {
     "Vending café",
   ],
   training: {
-    body: "Bobby runs IFO — the Independent Food Operator programme. Two systems, SAP (Sales Auto Pilot) and KAP (Kitchen Auto Pilot), and two ways in: come on board as a Red Bean Consultant with a coach and a site, or take the four-month course on its own.",
+    body: "Bobby runs IFO — the Independent Food Operator programme. Two systems, SAP (Sales Auto Pilot, self-paced) and KAP (Kitchen Auto Pilot, a 16-week live cohort), taught on the Kitchen Auto Pilot app. Two ways in: come on board as a Red Bean Consultant with a coach and a site, or take the four-month course on its own.",
     points: [
       { title: "Practical training", body: "Real industry scenarios, hands-on." },
       { title: "Industry expertise", body: "20+ years of proven success." },
